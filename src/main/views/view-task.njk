@@ -1,0 +1,61 @@
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% extends "template.njk" %}
+
+{% block content %}
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "/"
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Task Details</h1>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Task ID" },
+            value: { text: task.id }
+          },
+          {
+            key: { text: "Title" },
+            value: { text: task.title }
+          },
+          {
+            key: { text: "Description" },
+            value: { text: task.description or "No description provided" }
+          },
+          {
+            key: { text: "Status" },
+            value: { text: task.status }
+          },
+          {
+            key: { text: "Due Date" },
+            value: { text: task.dueDate | dateFormat }
+          },
+          {
+            key: { text: "Created Date" },
+            value: { text: task.createdDate | dateFormat }
+          }
+        ]
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Update Task",
+          href: "/update-task/" + task.id,
+          classes: "govuk-button--secondary"
+        }) }}
+        {{ govukButton({
+          text: "Delete Task",
+          href: "/delete-task/" + task.id,
+          classes: "govuk-button--warning"
+        }) }}
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

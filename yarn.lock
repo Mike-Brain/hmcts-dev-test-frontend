@@ -6695,10 +6695,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"date-fns@npm:^4.1.0":
+  version: 4.1.0
+  resolution: "date-fns@npm:4.1.0"
+  checksum: fb681b242cccabed45494468f64282a7d375ea970e0adbcc5dcc92dcb7aba49b2081c2c9739d41bf71ce89ed68dd73bebfe06ca35129490704775d091895710b
+  languageName: node
+  linkType: hard
+
 "dateformat@npm:3.0.2":
   version: 3.0.2
   resolution: "dateformat@npm:3.0.2"
   checksum: 47506f5c5d56b937034051f6befa92fc725011ddf85072876a2a65867382735cba1f9df38454b9c06505cfee68667ffc3ad814424c634d1048f630478e2b7522
+  languageName: node
+  linkType: hard
+
+"dayjs@npm:^1.11.13":
+  version: 1.11.13
+  resolution: "dayjs@npm:1.11.13"
+  checksum: f388db88a6aa93956c1f6121644e783391c7b738b73dbc54485578736565c8931bdfba4bb94e9b1535c6e509c97d5deb918bbe1ae6b34358d994de735055cca9
   languageName: node
   linkType: hard
 
@@ -9011,6 +9025,8 @@ __metadata:
     copy-webpack-plugin: 9.1.0
     css-loader: ^7.0.0
     csurf: ^1.11.0
+    date-fns: ^4.1.0
+    dayjs: ^1.11.13
     debug: ^4.3.4
     eslint: ^8.46.0
     eslint-config-prettier: ^9.0.0

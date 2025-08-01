@@ -1,0 +1,70 @@
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% extends "template.njk" %}
+
+{% block content %}
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "/"
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Delete Task</h1>
+
+      {{ govukWarningText({
+        text: "This action cannot be undone. The task will be permanently deleted.",
+        iconFallbackText: "Warning"
+      }) }}
+
+      <h2 class="govuk-heading-m">Task to be deleted:</h2>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Task ID" },
+            value: { text: task.id }
+          },
+          {
+            key: { text: "Title" },
+            value: { text: task.title }
+          },
+          {
+            key: { text: "Description" },
+            value: { text: task.description or "No description provided" }
+          },
+          {
+            key: { text: "Status" },
+            value: { text: task.status }
+          },
+          {
+            key: { text: "Due Date" },
+            value: { text: task.dueDate | dateFormat }
+          },
+          {
+            key: { text: "Created Date" },
+            value: { text: task.createdDate | dateFormat }
+          }
+        ]
+      }) }}
+
+      <form method="POST" action="/delete/{{ task.id }}">
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Cancel",
+            href: "/task/" + task.id,
+            classes: "govuk-button--secondary"
+          }) }}
+
+          <button type="submit" class="govuk-button govuk-button--warning" data-module="govuk-button">
+            Delete Task
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+{% endblock %}
